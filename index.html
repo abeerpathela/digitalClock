@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="h-screen w-screen flex flex-col justify-center items-center bg-[#0f0a1f] space-y-7">
+        <div id="clock-box" class="bg-[#1a1333] py-6 px-14 border-white border-2 border-solid rounded-lg">        <p id="clock" class="text-purple-300 text-2xl">00:00:00</p>   </div>
+        <div class="border-red-200 border-2 border-solid px-9 rounded-xl py-2 "> <button class="text-red-300" id="setAlarm">Set Alarm </button></div>
+    </div>
+    <script>
+        const clock=document.querySelector("#clock");
+        const AlarmButton=document.querySelector("#setAlarm");
+        const alarmSound=new Audio("./sound/alarmSound.mp3");
+        let setSecond=0;
+        let setMinute=0;
+        let setHour=0;
+        let now=new Date();
+        let second=now.getSeconds();
+        let minute=now.getMinutes();
+        let hour=now.getHours();
+        let alarmTriggered=false;
+
+        function setAlarm(){
+            setSecond=Number(prompt("Enter the second:"));
+            setMinute=Number(prompt("Enter the minutes:"));
+            setHour=Number(prompt("Enter the hour to set:"));
+            if (isNaN(setSecond) || isNaN(setMinute) || isNaN(setHour)) {
+                alert("Invalid input. Alarm not set.");
+                return;
+            }
+        }
+        AlarmButton.addEventListener('click',setAlarm);
+        function checkAlarm(){
+            if(!alarmTriggered && second===setSecond && minute===setMinute && hour===setHour){
+                alarmTriggered=true;
+                alert("Alarm is ringing");
+                alarmSound.play();
+            }
+        }
+
+        function startClock(){
+            let now=new Date();
+            second=now.getSeconds();
+            minute=now.getMinutes();
+            hour=now.getHours();
+            let secondString=second<10?`0${second}`:`${second}`;
+            let minuteString=minute<10?`0${minute}`:`${minute}`;
+            let hourString=hour<10?`0${hour}`:`${hour}`;
+            clock.innerText=`${hourString}:${minuteString}:${secondString}`;
+        }
+        setInterval(()=>{
+            startClock();
+            checkAlarm();
+        },1000);
+    </script>
+</body>
+</html>
